@@ -1,0 +1,15 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+<h2>{{ course.title }}</h2>
+<p>{{ course.description }}</p>
+
+<h3>Lessons:</h3>
+<ul>
+    {% for lesson in lessons %}
+        <li><strong>{{ lesson.title }}</strong>: {{ lesson.content }}</li>
+    {% empty %}
+        <li>No lessons available for this course.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
